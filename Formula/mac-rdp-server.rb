@@ -5,7 +5,7 @@
 # This file is the source of truth and lives in the main repository; the copy in
 # the tap (DawidAdamski/homebrew-mac-rdp-server) is generated from it. Three
 # tokens are filled in at release time by `render-formula.sh`:
-# 0.1.1, e9882f8a728b2ae008efa214273f0bb0a13c9a70ca83cc8f9e25bd0d67f47676, 024809e9293d9d886f47ad7d04afd67c35681964a9b5e7b8fcf2167fd90c70aa.
+# 0.1.2, d02d6fc4e7879e366f68d49ff1bd793cd1901213f31d8d78a764ee1e41f845f0, b90c03f0b3bc72d64a274ddbea60f0d1470babbbc631b7f63534d4c743c2125c.
 #
 # Two install paths, deliberately (F-110.2):
 #
@@ -33,12 +33,12 @@ class MacRdpServer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.1/mac-rdp-server-0.1.1-aarch64-apple-darwin.tar.gz"
-      sha256 "e9882f8a728b2ae008efa214273f0bb0a13c9a70ca83cc8f9e25bd0d67f47676"
+      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.2/mac-rdp-server-0.1.2-aarch64-apple-darwin.tar.gz"
+      sha256 "d02d6fc4e7879e366f68d49ff1bd793cd1901213f31d8d78a764ee1e41f845f0"
     end
     on_intel do
-      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.1/mac-rdp-server-0.1.1-x86_64-apple-darwin.tar.gz"
-      sha256 "024809e9293d9d886f47ad7d04afd67c35681964a9b5e7b8fcf2167fd90c70aa"
+      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.2/mac-rdp-server-0.1.2-x86_64-apple-darwin.tar.gz"
+      sha256 "b90c03f0b3bc72d64a274ddbea60f0d1470babbbc631b7f63534d4c743c2125c"
     end
   end
 
@@ -97,11 +97,14 @@ class MacRdpServer < Formula
       minus button, add the current one, restart the server. The same thing
       happens when your terminal application updates itself.
 
-      Configuration is optional; pass a TOML file with --config. The TLS
-      certificate is generated on first run in
+      Configuration is optional. The TLS certificate is generated on first run
+      in
         ~/Library/Application Support/mac-rdp-server/
-      An example configuration to copy and edit:
+      An example configuration to copy and edit. That path is read without
+      being asked for, so copying the file is all it takes; a file elsewhere
+      still works with --config, and --no-config ignores this one.
         cp #{opt_pkgshare}/examples/mac-rdp-server.toml ~/.config/mac-rdp-server.toml
+      The startup log line says which file the settings came from.
     EOS
   end
 
