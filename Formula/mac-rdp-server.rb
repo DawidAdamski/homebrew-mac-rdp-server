@@ -5,7 +5,7 @@
 # This file is the source of truth and lives in the main repository; the copy in
 # the tap (DawidAdamski/homebrew-mac-rdp-server) is generated from it. Three
 # tokens are filled in at release time by `render-formula.sh`:
-# 0.1.2, d02d6fc4e7879e366f68d49ff1bd793cd1901213f31d8d78a764ee1e41f845f0, b90c03f0b3bc72d64a274ddbea60f0d1470babbbc631b7f63534d4c743c2125c.
+# 0.2.0, ede5931151240c84cdb32a08a0feea7799ec935271f43422393785029cb7cf8c, 64d9c4a0aaca746a582fae801340111e70d68b0e38d5bdb169d52b086a9296b1.
 #
 # Two install paths, deliberately (F-110.2):
 #
@@ -33,12 +33,12 @@ class MacRdpServer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.2/mac-rdp-server-0.1.2-aarch64-apple-darwin.tar.gz"
-      sha256 "d02d6fc4e7879e366f68d49ff1bd793cd1901213f31d8d78a764ee1e41f845f0"
+      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.2.0/mac-rdp-server-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "ede5931151240c84cdb32a08a0feea7799ec935271f43422393785029cb7cf8c"
     end
     on_intel do
-      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.1.2/mac-rdp-server-0.1.2-x86_64-apple-darwin.tar.gz"
-      sha256 "b90c03f0b3bc72d64a274ddbea60f0d1470babbbc631b7f63534d4c743c2125c"
+      url "https://github.com/DawidAdamski/mac-rdp-server/releases/download/v0.2.0/mac-rdp-server-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "64d9c4a0aaca746a582fae801340111e70d68b0e38d5bdb169d52b086a9296b1"
     end
   end
 
@@ -70,10 +70,15 @@ class MacRdpServer < Formula
 
   def caveats
     <<~EOS
-      THIS SERVER HAS NO AUTHENTICATION. Anything that reaches the port gets
-      this Mac's screen, mouse and keyboard. It listens on 127.0.0.1 by
-      default, which keeps it on this machine. Read the security notes before
-      changing that, and never forward the port from the internet:
+      It listens on 127.0.0.1 by default, which keeps it on this machine and
+      needs no password. Any other address refuses to start until an RDP
+      password is set (it is stored in the Keychain, never in a file):
+        mac-rdp-server --auth-user rdp --set-password
+        mac-rdp-server --auth-user rdp --bind-addr 0.0.0.0
+      The first start with a password, and the first after every
+      `brew upgrade`, shows a Keychain dialog: click "Always Allow".
+      Nothing limits password guessing yet. Read the security notes, and
+      never forward the port from the internet:
         https://github.com/DawidAdamski/mac-rdp-server/blob/main/SECURITY.md
 
       Two macOS permissions have to be granted by hand, in
